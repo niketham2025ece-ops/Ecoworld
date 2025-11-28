@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 EcoWorld - Interactive Green Living</title>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        :root {
+            --color-primary: #38761d; /* Dark Green */
+            --color-secondary: #6aa84f; /* Light Green */
+            --color-accent: #f1c232; /* Yellow/Gold for medals */
+            --color-background: #e9f5e9;
+            --color-card-bg: #ffffff;
+            --color-text-light: #f4f4f4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-background);
+            display: grid;
+            grid-template-columns: 250px 1fr; /* Sidebar width and main content */
+            min-height: 100vh;
+        }
+
+        /* --- SIDEBAR & NAVIGATION --- */
+        #sidebar {
+            background-color: var(--color-primary);
+            color: var(--color-text-light);
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--color-accent);
+        }
+
+        #sidebar nav a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--color-text-light);
+            font-size: 1.1em;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        #sidebar nav a i {
+            margin-right: 10px;
+            font-size: 1.4em;
+        }
+
+        #sidebar nav a:hover,
+        #sidebar nav a.active {
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        /* --- MAIN CONTENT LAYOUT --- */
+        #main-content {
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        h1, h2 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-secondary);
+            padding-bottom: 5px;
+        }
+
+        /* --- CARDS & LISTS --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: var(--color-card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pledge-item {
+            background-color: #f0fff0;
+            border-left: 5px solid var(--color-secondary);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            list-style: none; /* Removes bullet points for list items */
+        }
+        
+        #pledges-list {
+            padding: 0; /* Removes default list padding */
+        }
+
+        /* --- FORM STYLING --- */
+        #pledge-form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        #pledge-form input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        #pledge-form button {
+            background-color: var(--color-primary);
+            color: var(--color-text-light);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+        }
+
+        #pledge-form button:hover {
+            background-color: #274f13;
+        }
+
+        /* --- PROGRESS BAR (Innovative Feature) --- */
+        #progress-bar-container {
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            height: 30px;
+            background-color: var(--color-accent);
+            text-align: center;
+            line-height: 30px;
+            color: var(--color-primary);
+            font-weight: bold;
+            transition: width 0.5s ease-in-out;
+            min-width: 0%; /* Start at 0% */
+        }
+
+        .badge {
+            font-size: 3em;
+            margin: 0 10px 10px 0;
+            display: inline-block;
+        }
+        
+        .badge.unlocked {
+            color: var(--color-accent); /* Gold color for unlocked */
+        }
+        
+        .badge.locked {
+            color: #ccc; /* Gray color for locked */
+        }
+
+        /* --- EMBEDDED MEDIA (Video) --- */
+        .video-responsive {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 10px;
+        }
+
+        .video-responsive iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <aside id="sidebar">
+        <div class="logo">EcoWorld</div>
+        <nav>
+            <a href="#" data-page="home" class="active"><i class='bx bxs-home'></i> Home</a>
+            <a href="#" data-page="learn"><i class='bx bxs-book-reader'></i> Learn & Inspire</a>
+            <a href="#" data-page="pledge"><i class='bx bxs-leaf'></i> Make a Pledge</a>
+            <a href="#" data-page="community"><i class='bx bxs-group'></i> Community Wall</a>
+            <a href="#" data-page="progress"><i class='bx bxs-medal'></i> My Progress</a>
+        </nav>
+    </aside>
+
+    <main id="main-content">
+        <h1 class="loading">Loading...</h1>
+    </main>
+
+    <script>
+        // --- 1. CORE DATA STORAGE & STATE ---
+        let pledges = [
+            { name: "EcoAdmin", action: "Always carry a reusable water bottle and coffee cup." },
+            { name: "GreenUser", action: "Eat plant-based meals 3 times a week." }
+        ];
+
+        // Tracks user's pledges for progress. Start at 0 so the first badge is unlocked immediately upon the first pledge.
+        let userPledgeCount = 0; 
+        const MAX_LEVEL_PLEDGES = 5; // Pledges needed for max level/badge
+
+        // Define badge tiers
+        const badges = [
+            { count: 1, title: "Level 1: First Pledge", icon: 'bxs-check-shield' },
+            { count: 3, title: "Level 3: Eco-Advocate", icon: 'bxs-star' },
+            { count: 5, title: "Level 5: Eco-Champion", icon: 'bxs-crown' }
+        ];
+
+
+        // --- 2. PAGE CONTENT DEFINITIONS ---
+        const pageContent = {
+            home: `
+                <h1>Welcome to EcoWorld!</h1>
+                <p class="lead-text">Your interactive dashboard for green living. Every small action you take contributes to a healthier planet. Pledge today and start tracking your progress!</p>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <h2>Total Pledges</h2>
+                        <p id="total-pledges-count" style="font-size: 3em; color: var(--color-secondary);"></p>
+                    </div>
+                    <div class="card">
+                        <h2>Your Level</h2>
+                        <p id="user-level" style="font-size: 3em; color: var(--color-accent);"></p>
+                    </div>
+                    <div class="card">
+                        <h2>Quick Action</h2>
+                        <p>Join the movement! Make a commitment now.</p>
+                        <button onclick="changePage('pledge')">Make a Pledge Now</button>
+                    </div>
+                </div>
+            `,
+            learn: `
+                <h1>Learn & Inspire 📚</h1>
+                <p>Inspiration and information to fuel your eco-journey.</p>
+
+                <div class="card">
+                    <h2>The Importance of Sustainability (Video)</h2>
+                    <div class="video-responsive">
+                        <img src="https://sl.bing.net/fhOfDDlvj8S" title="Environmental Awareness Video" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="card-grid" style="margin-top: 30px;">
+                    <div class="card">
+                        <h3>Water Conservation Tips</h3>
+                        <img src="https://png.pngtree.com/thumb_back/fw800/background/20240731/pngtree-concept-of-world-water-day-saving-and-environmental-protection-drop-image_16120412.jpg" alt="Water Conservation Infographic" style="width:100%; border-radius: 5px;">
+                        <p>Learn how simple habits like shorter showers can save gallons!</p>
+                    </div>
+                    <div class="card">
+                        <h3>Recycling 101</h3>
+                        <img src="https://recycledepot.io/wp-content/uploads/2023/09/bai-2-1-1024x512.jpg" alt="Recycling Infographic" style="width:100%; border-radius: 5px;">
+                        <p>Know what goes in the bin and what doesn't.</p>
+                    </div>
+                </div>
+            `,
+            pledge: `
+                <h1>Make Your Pledge 🌱</h1>
+                <p>Commit to a positive action for the environment.</p>
+                <div class="card">
+                    <form id="pledge-form">
+                        <label for="pledge-name">Your Name:</label>
+                        <input type="text" id="pledge-name" required>
+
+                        <label for="pledge-action">Your Eco-Friendly Action:</label>
+                        <input type="text" id="pledge-action" required>
+
+                        <button type="submit">Pledge Now!</button>
+                    </form>
+                </div>
+            `,
+            community: `
+                <h1>Community Wall 💚</h1>
+                <p>See what your fellow Eco-Warriors are doing! (Latest pledges appear first.)</p>
+                <ul id="pledges-list">
+                    </ul>
+            `,
+            progress: `
+                <h1>My Eco-Progress 🥇</h1>
+                <p>Keep track of your pledges and earn badges!</p>
+
+                <h2>Pledge Level: <span id="progress-level-display"></span></h2>
+                <p>Pledges to next level: <span id="pledges-remaining"></span></p>
+
+                <div id="progress-bar-container">
+                    <div id="progress-bar">0%</div>
+                </div>
+
+                <h2>Badges Earned / To Unlock</h2>
+                <div id="badges-container">
+                    </div>
+            `
+        };
+
+        // --- 3. DOM MANIPULATION FUNCTIONS ---
+
+        const mainContent = document.getElementById('main-content');
+        const navLinks = document.querySelectorAll('#sidebar nav a');
+
+        function changePage(pageKey) {
+            if (!pageContent[pageKey]) return;
+
+            // 1. Update Navigation Active State
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageKey) {
+                    link.classList.add('active');
+                }
+            });
+
+            // 2. Inject new content
+            mainContent.innerHTML = pageContent[pageKey];
+
+            // 3. Run post-render updates for specific pages
+            if (pageKey === 'community') {
+                renderPledges();
+            } else if (pageKey === 'pledge') {
+                attachFormListener();
+            } else if (pageKey === 'progress') {
+                updateProgress();
+            } else if (pageKey === 'home') {
+                updateHomeDashboard();
+            }
+        }
+
+        function renderPledges() {
+            const pledgesList = document.getElementById('pledges-list');
+            if (!pledgesList) return; 
+
+            pledgesList.innerHTML = ''; 
+
+            if (pledges.length === 0) {
+                pledgesList.innerHTML = '<li class="pledge-item">No pledges yet. Be the first Eco-Warrior!</li>';
+                return;
+            }
+
+            // Show latest pledges first
+            pledges.slice().reverse().forEach((pledge) => { 
+                const listItem = document.createElement('li');
+                listItem.className = 'pledge-item';
+                listItem.innerHTML = `<strong>${pledge.name}</strong> pledges to: <em>${pledge.action}</em>`;
+                pledgesList.appendChild(listItem);
+            });
+        }
+
+        function attachFormListener() {
+            const form = document.getElementById('pledge-form');
+            if (form) {
+                form.addEventListener('submit', handleFormSubmit);
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault(); 
+
+            const nameInput = document.getElementById('pledge-name');
+            const actionInput = document.getElementById('pledge-action');
+
+            const newPledge = {
+                name: nameInput.value.trim(),
+                action: actionInput.value.trim()
+            };
+
+            if (newPledge.name && newPledge.action) {
+                pledges.push(newPledge); 
+                userPledgeCount++; // Increment user progress
+
+                alert(`Thank you, ${newPledge.name}! Your pledge is recorded. Check the 'My Progress' page!`);
+                
+                changePage('community'); 
+            } else {
+                alert("Please enter both your name and an eco-friendly action.");
+            }
+        }
+
+        // --- 4. GAMIFICATION/PROGRESS LOGIC ---
+
+        function updateHomeDashboard() {
+            const totalCount = document.getElementById('total-pledges-count');
+            if(totalCount) totalCount.textContent = pledges.length;
+
+            const userLevelDisplay = document.getElementById('user-level');
+            if (userLevelDisplay) userLevelDisplay.textContent = getLevelName(userPledgeCount);
+        }
+
+        function getLevelName(count) {
+            if (count >= 5) return "Eco-Champion 👑";
+            if (count >= 3) return "Eco-Advocate ⭐";
+            if (count >= 1) return "Eco-Pledger 👍";
+            return "Newcomer";
+        }
+
+        /**
+         * Updates the progress page elements, including the locked/unlocked badges.
+         */
+        function updateProgress() {
+            const progressBar = document.getElementById('progress-bar');
+            const levelDisplay = document.getElementById('progress-level-display');
+            const remainingDisplay = document.getElementById('pledges-remaining');
+            const badgesContainer = document.getElementById('badges-container');
+
+            // Progress Bar Update
+            const percentage = Math.min((userPledgeCount / MAX_LEVEL_PLEDGES) * 100, 100);
+            const levelName = getLevelName(userPledgeCount);
+
+            if (progressBar) {
+                progressBar.style.width = `${percentage}%`;
+                progressBar.textContent = percentage > 10 ? `${userPledgeCount} / ${MAX_LEVEL_PLEDGES} Pledges` : '';
+            }
+            
+            if (levelDisplay) levelDisplay.textContent = levelName;
+
+            // Remaining pledges calculation
+            const remaining = Math.max(0, MAX_LEVEL_PLEDGES - userPledgeCount);
+            if (remainingDisplay) remainingDisplay.textContent = remaining;
+
+            // Badge Unlocking Logic
+            if (badgesContainer) {
+                badgesContainer.innerHTML = '';
+                
+                badges.forEach(badge => {
+                    const badgeElement = document.createElement('i');
+                    badgeElement.classList.add('bx', 'badge');
+
+                    if (userPledgeCount >= badge.count) {
+                        // UNLOCKED STATE
+                        badgeElement.classList.add(badge.icon, 'unlocked');
+                        badgeElement.title = `Unlocked! ${badge.title}`;
+                    } else {
+                        // LOCKED STATE
+                        badgeElement.classList.add('bxs-lock', 'locked'); // Use lock icon
+                        badgeElement.title = `Locked: Needs ${badge.count - userPledgeCount} more pledge(s) for ${badge.title}`;
+                    }
+                    badgesContainer.appendChild(badgeElement);
+                });
+            }
+        }
+
+        // --- 5. INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Attach event listeners to all navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageKey = e.currentTarget.dataset.page;
+                    changePage(pageKey);
+                });
+            });
+
+            // Load the default page
+            changePage('home'); 
+        });
+    </script>
+</body>
+</html>
